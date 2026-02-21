@@ -1,10 +1,5 @@
 import React from 'react';
-
-const slides = [
-  { title: 'Welcome', content: 'Welcome to Wörterblick!' },
-  { title: 'Features', content: 'Learn German vocabulary with visual aids.' },
-  { title: 'Get Started', content: 'Sign up to begin your journey.' },
-];
+import { slides } from './slides';
 
 interface SlideSelectorProps {
   current: number;
@@ -46,4 +41,3 @@ export function SlideSelector({ current, onSelect }: SlideSelectorProps) {
   );
 }
 
-export { slides };

@@ -1,16 +1,8 @@
 
 import React from 'react';
 import './App.css';
-import { SlideSelector, slides } from './SlideSelector';
-
-function ArrowNav({ onUp, onDown }: { onUp: () => void, onDown: () => void }) {
-	return (
-		<div className="arrow-nav mt-8">
-			<button onClick={onUp} aria-label="Previous Slide" className="text-2xl m-2">↑</button>
-			<button onClick={onDown} aria-label="Next Slide" className="text-2xl m-2">↓</button>
-		</div>
-	);
-}
+import { SlideSelector } from './SlideSelector';
+import { slides } from './slides';
 
 function App() {
 	const [currentSlide, setCurrentSlide] = React.useState(0);
@@ -43,14 +35,18 @@ function App() {
 
 	return (
 		<div className="App relative h-screen w-screen overflow-hidden">
-			<div className="w-full h-full flex flex-col justify-center items-center">
-				<h1>{slides[currentSlide].title}</h1>
-				<p>{slides[currentSlide].content}</p>
-				<ArrowNav
-					onUp={() => setCurrentSlide((s) => Math.max(0, s - 1))}
-					onDown={() => setCurrentSlide((s) => Math.min(slides.length - 1, s + 1))}
-				/>
-			</div>
+			{
+				// Render the component for the active slide
+				(() => {
+					const SlideComponent = slides[currentSlide].Component;
+					return (
+						<SlideComponent
+							onUp={() => setCurrentSlide((s) => Math.max(0, s - 1))}
+							onDown={() => setCurrentSlide((s) => Math.min(slides.length - 1, s + 1))}
+						/>
+					);
+				})()
+			}
 			<SlideSelector current={currentSlide} onSelect={setCurrentSlide} />
 		</div>
 	);
