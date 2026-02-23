@@ -1,3 +1,5 @@
+import hands from '../assets/landing_page_hands.png';
+
 type NavProps = { onUp: () => void; onDown: () => void };
 
 export default function Worterblick({  }: NavProps) {
@@ -38,6 +40,12 @@ export default function Worterblick({  }: NavProps) {
           Learn German today!
         </button>
       </div>
+      <img
+        src={hands}
+        alt=""
+        className="absolute right-0 bottom-0 pointer-events-none"
+        style={{ width: '45%', maxWidth: '680px' }}
+      />
     </>
   );
 }
