@@ -1,4 +1,5 @@
 import Worterblick from './Worterblick';
+import WhatIsWorterblick from './WhatIsWorterblick';
 import Features from './Features';
 import GetStarted from './GetStarted';
 
@@ -9,6 +10,7 @@ export type SlideEntry = {
 
 export const slides: SlideEntry[] = [
   { title: 'Wörterblick', Component: Worterblick },
+  { title: 'What is Wörterblick?', Component: WhatIsWorterblick },
   { title: 'Features', Component: Features },
   { title: 'Get Started', Component: GetStarted },
 ];
