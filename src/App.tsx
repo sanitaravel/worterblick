@@ -89,7 +89,8 @@ function App() {
 	}, []);
 
 	return (
-		<div
+		<main
+			role="main"
 			className="App relative h-screen w-screen overflow-hidden"
 			onTouchStart={handleTouchStart}
 			onTouchEnd={handleTouchEnd}
@@ -107,7 +108,7 @@ function App() {
 				})()
 			}
 			<SlideSelector current={currentSlide} onSelect={setCurrentSlide} />
-		</div>
+		</main>
 	);
 }
 

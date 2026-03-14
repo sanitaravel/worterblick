@@ -40,10 +40,11 @@ export default function WhatIsWorterblick({}: NavProps) {
   }
 
   return (
-    <div className="w-full h-full flex flex-col justify-center items-center bg-[#F2619C] px-6 py-8">
+    <section aria-labelledby="what-is-title" className="w-full h-full flex flex-col justify-center items-center bg-[#F2619C] px-6 py-8">
       <div className="px-2 w-full max-w-5xl">
         <div className="text-center -translate-y-2">
           <h1
+            id="what-is-title"
             className="text-[#FFFFF9] text-center font-extrabold text-[2.2rem] sm:text-[3.2rem] md:text-[6rem] leading-[85%] tracking-[-0.04rem] md:whitespace-nowrap "
             style={{ fontFamily: 'Outfit', fontStyle: 'normal' }}
           >
@@ -102,6 +103,6 @@ export default function WhatIsWorterblick({}: NavProps) {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

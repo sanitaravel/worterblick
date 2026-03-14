@@ -2,10 +2,9 @@ import hands from '../assets/landing_page_hands.png';
 
 type NavProps = { onUp: () => void; onDown: () => void };
 
-export default function Worterblick({}: NavProps) {
+export default function Worterblick({ }: NavProps) {
   return (
-    <>
-      <div className="relative w-full h-full">
+    <section className="relative w-full h-full" role="region" aria-label="Wörterblick intro">
       <header className="absolute top-0 left-0 w-full flex items-center justify-between px-6 sm:px-12 lg:px-24 py-4 z-20">
         <div className="text-black text-2xl sm:text-3xl md:text-[3.6rem] font-black" style={{ fontFamily: 'Outfit' }}>
           Wörterblick
@@ -46,14 +45,13 @@ export default function Worterblick({}: NavProps) {
 
       </div>
 
-        {/* large-screen decorative image */}
-        <img
-          src={hands}
-          alt=""
-          className="hidden md:block absolute right-0 bottom-0 pointer-events-none"
-          style={{ width: '45%', maxWidth: '680px' }}
-        />
-        </div>
-    </>
+      {/* large-screen decorative image */}
+      <img
+        src={hands}
+        alt=""
+        className="hidden md:block absolute right-0 bottom-0 pointer-events-none"
+        style={{ width: '45%', maxWidth: '680px' }}
+      />
+    </section>
   );
 }

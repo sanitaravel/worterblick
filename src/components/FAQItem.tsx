@@ -80,22 +80,22 @@ const FAQItem: React.FC<FAQItemProps> = ({ title, children, defaultOpen = false,
 
   if (isMobile) {
     return (
-      <div className={`${className ?? ''} w-[min(88vw,520px)] shrink-0 snap-center mx-2 first:ml-4 last:mr-4 overflow-visible`}> 
-        <div className="bg-white rounded-[0.625rem] p-5">
+      <section aria-labelledby={contentId + '-label'} className={`${className ?? ''} w-[min(88vw,520px)] shrink-0 snap-center mx-2 first:ml-4 last:mr-4 overflow-visible`}> 
+        <header className="bg-white rounded-[0.625rem] p-5">
           <div id={contentId + '-label'} className="text-[#3B0026] text-[1.8rem] font-medium leading-none">
             {title}
           </div>
-        </div>
+        </header>
 
         <div className="bg-white rounded-[0.625rem] mt-3 p-4 text-[#3B0026] text-[1.6rem] leading-[1.35]">
           {children}
         </div>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className={`${className ?? ''} w-full`}>
+    <section aria-labelledby={contentId + '-label'} className={`${className ?? ''} w-full`}>
       <div className="bg-white rounded-[0.625rem] p-5 flex items-center justify-between cursor-pointer select-none">
         <button
           ref={btnRef}
@@ -130,7 +130,7 @@ const FAQItem: React.FC<FAQItemProps> = ({ title, children, defaultOpen = false,
             document.body,
           )
         : null}
-    </div>
+    </section>
   );
 };
 

@@ -15,7 +15,7 @@ const ReviewItem: React.FC<Props> = ({ name, role, text, rating = 5, avatarSrc }
   ));
 
   return (
-    <article className="review-card snap-center bg-white/90 sm:backdrop-blur-sm rounded-2xl p-6 sm:shadow-[0_8px_30px_rgba(11,6,22,0.08)] shrink-0 w-[86vw] max-w-[420px] sm:w-auto flex flex-col overflow-hidden">
+    <article className="review-card snap-center bg-white/90 sm:backdrop-blur-sm rounded-2xl p-6 sm:shadow-[0_8px_30px_rgba(11,6,22,0.08)] shrink-0 w-[86vw] max-w-105 sm:w-auto flex flex-col overflow-hidden">
       <div className="flex gap-4 items-start">
         <div className="shrink-0">
           <div className="w-14 h-14 rounded-full bg-[#F2619C]/10 flex items-center justify-center overflow-hidden">
