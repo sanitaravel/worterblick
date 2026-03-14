@@ -7,6 +7,37 @@ import { slides } from './slides';
 function App() {
 	const [currentSlide, setCurrentSlide] = React.useState(0);
 
+	// Touch swipe tracking for mobile up/down navigation
+	const touchStartRef = React.useRef<{ x: number; y: number } | null>(null);
+
+	const handleTouchStart = (e: React.TouchEvent) => {
+		const t = e.touches[0];
+		touchStartRef.current = { x: t.clientX, y: t.clientY };
+	};
+
+	const handleTouchEnd = (e: React.TouchEvent) => {
+		if (!touchStartRef.current) return;
+		const t = e.changedTouches[0];
+		const dx = t.clientX - touchStartRef.current.x;
+		const dy = t.clientY - touchStartRef.current.y;
+		const absX = Math.abs(dx);
+		const absY = Math.abs(dy);
+		const threshold = 50; // px
+
+		// Vertical swipe must exceed threshold and be more vertical than horizontal
+		if (absY > threshold && absY > absX) {
+			if (dy < 0) {
+				// swipe up -> next slide
+				setCurrentSlide((s) => Math.min(slides.length - 1, s + 1));
+			} else if (dy > 0) {
+				// swipe down -> previous slide
+				setCurrentSlide((s) => Math.max(0, s - 1));
+			}
+		}
+
+		touchStartRef.current = null;
+	};
+
 	// Scroll wheel navigation
 	React.useEffect(() => {
 		const handleWheel = (e: WheelEvent) => {
@@ -58,7 +89,11 @@ function App() {
 	}, []);
 
 	return (
-		<div className="App relative h-screen w-screen overflow-hidden">
+		<div
+			className="App relative h-screen w-screen overflow-hidden"
+			onTouchStart={handleTouchStart}
+			onTouchEnd={handleTouchEnd}
+		>
 			{
 				// Render the component for the active slide
 				(() => {
