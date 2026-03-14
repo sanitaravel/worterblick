@@ -1,0 +1,9 @@
+# robots.txt for Wörterblick
+# Allow all bots by default. Replace YOUR_DOMAIN_HERE with your production domain.
+
+User-agent: *
+Allow: /
+
+# Point search engines to the sitemap
+Sitemap: https://sanitaravel.github.io/worterblick/sitemap.xml
+Host: sanitaravel.github.io
