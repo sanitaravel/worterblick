@@ -13,6 +13,7 @@ type FAQItemProps = {
 
 const FAQItem: React.FC<FAQItemProps> = ({ title, children, defaultOpen = false, className }) => {
   const [open, setOpen] = useState(!!defaultOpen);
+  const [isMobile, setIsMobile] = useState(false);
   const contentId = useId();
   const btnRef = useRef<HTMLButtonElement | null>(null);
   const popRef = useRef<HTMLDivElement | null>(null);
@@ -49,6 +50,15 @@ const FAQItem: React.FC<FAQItemProps> = ({ title, children, defaultOpen = false,
   }, [open]);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 640px)');
+    const update = () => setIsMobile(!!mq.matches);
+    update();
+    mq.addEventListener?.('change', update);
+    return () => mq.removeEventListener?.('change', update);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     function onDown(e: MouseEvent) {
       const target = e.target as Node | null;
@@ -67,6 +77,22 @@ const FAQItem: React.FC<FAQItemProps> = ({ title, children, defaultOpen = false,
       document.removeEventListener('keydown', onKey);
     };
   }, [open]);
+
+  if (isMobile) {
+    return (
+      <div className={`${className ?? ''} w-[min(88vw,520px)] shrink-0 snap-center mx-2 first:ml-4 last:mr-4 overflow-visible`}> 
+        <div className="bg-white rounded-[0.625rem] p-5">
+          <div id={contentId + '-label'} className="text-[#3B0026] text-[1.8rem] font-medium leading-none">
+            {title}
+          </div>
+        </div>
+
+        <div className="bg-white rounded-[0.625rem] mt-3 p-4 text-[#3B0026] text-[1.6rem] leading-[1.35]">
+          {children}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`${className ?? ''} w-full`}>

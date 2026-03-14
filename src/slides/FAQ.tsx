@@ -38,40 +38,20 @@ const FAQ: React.FC<{ onUp: () => void; onDown: () => void }> = () => {
   const bg = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 
   return (
-    <section className="slide faq relative min-h-screen bg-[#FFFBA2] overflow-hidden p-16">
+    <section className="slide faq relative min-h-screen bg-[#FFFBA2] overflow-visible sm:overflow-hidden px-4 py-12 sm:p-16">
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none opacity-100"
         style={{ backgroundImage: `url("${bg}")`, backgroundRepeat: 'repeat', backgroundPosition: 'right top', backgroundSize: `${tileSize}px ${tileSize}px` }}
       />
 
-      <div
-        style={{
-          position: 'relative',
-          zIndex: 1,
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <h1
-          style={{
-            margin: 0,
-            color: '#F2619C',
-            textAlign: 'center',
-            fontFamily: 'Outfit, sans-serif',
-            fontSize: '8rem',
-            fontWeight: 800,
-            lineHeight: '85%',
-            letterSpacing: '-0.16rem',
-          }}
-        >
+      <div className="relative z-10 w-full flex items-center justify-center">
+        <h1 className="m-0 text-center text-[#F2619C] font-[Outfit] font-extrabold leading-[85%] tracking-[-0.16rem] text-[4.8rem] sm:text-[8rem]">
           FAQ
         </h1>
       </div>
       <div className="relative z-10 flex justify-center">
-        <div className="w-[min(1100px,96%)] mt-14 grid gap-4">
+        <div className="w-[min(1100px,96%)] mt-14 flex gap-4 overflow-x-auto snap-x snap-mandatory py-2 sm:grid sm:grid-cols-1 sm:gap-4 sm:overflow-visible sm:snap-none">
           <FAQItem title="What is Wörterblick?">
             <p style={{ margin: 0 }}>
               Wörterblick is a free app to learn and understand German fast. Built for visual learners, it
@@ -121,7 +101,7 @@ const FAQ: React.FC<{ onUp: () => void; onDown: () => void }> = () => {
             onClick={() => {
               window.location.href = '/signup';
             }}
-            className="rounded-[0.625rem] bg-[#F2619C] text-[#3B0026] font-[Outfit] text-[2.4rem] font-extrabold leading-none px-8 py-4 shadow-[0_6px_18px_rgba(242,97,156,0.14)]"
+            className="rounded-[0.625rem] bg-[#F2619C] text-[#3B0026] font-[Outfit] font-extrabold leading-none px-6 py-3 sm:px-8 sm:py-4 text-[1.6rem] sm:text-[2.4rem] shadow-[0_6px_18px_rgba(242,97,156,0.14)]"
           >
             Check out for free
           </button>
