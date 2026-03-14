@@ -7,7 +7,7 @@ interface SlideSelectorProps {
 
 export function SlideSelector({ current, onSelect }: SlideSelectorProps) {
   return (
-    <div className="slide-selector fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 flex flex-row items-center p-0 gap-3 sm:absolute sm:top-1/2 sm:right-8 sm:left-auto sm:bottom-auto sm:flex-col sm:items-end sm:translate-x-0 sm:-translate-y-1/2">
+    <div className="slide-selector hidden sm:absolute sm:top-1/2 sm:right-8 sm:left-auto sm:bottom-auto sm:flex sm:flex-col sm:items-end sm:translate-x-0 sm:-translate-y-1/2 z-50 p-0 gap-3">
       {slides.map((slide, idx) => (
         <div key={slide.title} className="group flex items-center">
           <span

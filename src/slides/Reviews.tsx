@@ -84,63 +84,54 @@ const Reviews: React.FC = () => {
     }, [bg]);
 
     return (
-        <section className="slide reviews relative min-h-screen bg-[#FFFBA2] overflow-hidden p-16">
+        <section className="slide reviews relative min-h-screen bg-[#FFFBA2] overflow-hidden p-6 sm:p-16 pb-28 sm:pb-16 flex flex-col">
             <div
                 aria-hidden
                 className="absolute inset-0 pointer-events-none opacity-100"
                 style={{ backgroundImage: `url("${bg}")`, backgroundRepeat: 'repeat', backgroundPosition: 'right top', backgroundSize: `${Math.round(tileSize * 1.4)}px ${Math.round(tileSize * 1.4)}px` }}
             />
 
-            <div
-                style={{
-                    position: 'relative',
-                    zIndex: 1,
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                }}
-            >
+
+            <div ref={rowRef} className="relative z-10 flex-1 flex flex-col items-center justify-center">
                 <h1
+                    className="m-0 text-[#F2619C] text-center font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-[8rem]"
                     style={{
-                        margin: 0,
-                        color: '#F2619C',
-                        textAlign: 'center',
                         fontFamily: 'Outfit, sans-serif',
-                        fontSize: '8rem',
                         fontStyle: 'normal',
                         fontWeight: 800,
                         lineHeight: '85%',
-                        letterSpacing: '-0.16rem',
+                        letterSpacing: '-0.08rem',
                     }}
                 >
                     Our students reviews
                 </h1>
-            </div>
 
-            <div ref={rowRef} className="relative z-10 justify-center mt-14 flex gap-6 items-stretch overflow-x-auto">
-                <ReviewItem
-                    name="Lena M."
-                    role="A2 learner"
-                    rating={5}
-                    text={
-                        'Wörterblick helped me actually use words in real sentences!'
-                    }
-                />
+                <div className="w-full max-w-7xl mt-8">
+                    <div className="reviews-track flex gap-6 items-center overflow-x-auto snap-x snap-mandatory touch-pan-x scroll-smooth px-6 sm:overflow-visible sm:snap-none sm:px-0">
+                        <ReviewItem
+                            name="Lena M."
+                            role="A2 learner"
+                            rating={5}
+                            text={
+                                'Wörterblick helped me actually use words in real sentences!'
+                            }
+                        />
 
-                <ReviewItem
-                    name="Markus R."
-                    role="B1 learner"
-                    rating={5}
-                    text={'Short lessons that fit my commute — I finally stopped forgetting vocabulary.'}
-                />
+                        <ReviewItem
+                            name="Markus R."
+                            role="B1 learner"
+                            rating={5}
+                            text={'Short lessons that fit my commute — I finally stopped forgetting vocabulary.'}
+                        />
 
-                <ReviewItem
-                    name="Sara K."
-                    role="A1 learner"
-                    rating={4}
-                    text={'Clear icons and examples, great for visual learners. Highly recommend.'}
-                />
+                        <ReviewItem
+                            name="Sara K."
+                            role="A1 learner"
+                            rating={4}
+                            text={'Clear icons and examples, great for visual learners. Highly recommend.'}
+                        />
+                    </div>
+                </div>
             </div>
             <footer className="absolute left-0 right-0 bottom-0" style={{ background: '#F2619C' }}>
                 <div className="max-w-7xl mx-auto px-8 py-6 flex flex-col md:flex-row items-center justify-between text-white">
