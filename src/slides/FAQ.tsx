@@ -38,28 +38,11 @@ const FAQ: React.FC<{ onUp: () => void; onDown: () => void }> = () => {
   const bg = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 
   return (
-    <section
-      style={{
-        position: 'relative',
-        minHeight: '100vh',
-        backgroundColor: '#FFFBA2',
-        overflow: 'hidden',
-        padding: '4rem',
-      }}
-      className="slide faq"
-    >
+    <section className="slide faq relative min-h-screen bg-[#FFFBA2] overflow-hidden p-16">
       <div
         aria-hidden
-        style={{
-          position: 'absolute',
-          inset: 0,
-          backgroundImage: `url("${bg}")`,
-          backgroundRepeat: 'repeat',
-          backgroundPosition: 'right top',
-          backgroundSize: `${tileSize}px ${tileSize}px`,
-          opacity: 1,
-          pointerEvents: 'none',
-        }}
+        className="absolute inset-0 pointer-events-none opacity-100"
+        style={{ backgroundImage: `url("${bg}")`, backgroundRepeat: 'repeat', backgroundPosition: 'right top', backgroundSize: `${tileSize}px ${tileSize}px` }}
       />
 
       <div
@@ -87,8 +70,8 @@ const FAQ: React.FC<{ onUp: () => void; onDown: () => void }> = () => {
           FAQ
         </h1>
       </div>
-      <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center' }}>
-        <div style={{ width: 'min(1100px, 96%)', marginTop: '3.5rem', display: 'grid', gap: '1rem' }}>
+      <div className="relative z-10 flex justify-center">
+        <div className="w-[min(1100px,96%)] mt-14 grid gap-4">
           <FAQItem title="What is Wörterblick?">
             <p style={{ margin: 0 }}>
               Wörterblick is a free app to learn and understand German fast. Built for visual learners, it
@@ -131,27 +114,14 @@ const FAQ: React.FC<{ onUp: () => void; onDown: () => void }> = () => {
         </div>
       </div>
 
-      <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center' }}>
-        <div style={{ width: 'min(1100px, 96%)', marginTop: '2.5rem', display: 'flex', justifyContent: 'center' }}>
+      <div className="relative z-10 flex justify-center">
+        <div className="w-[min(1100px,96%)] mt-10 flex justify-center">
           <button
-            style={{
-              border: 'none',
-              borderRadius: '0.625rem',
-              background: '#F2619C',
-              color: '#3B0026',
-              fontFamily: 'Outfit, sans-serif',
-              fontSize: '2.4rem',
-              fontWeight: 700,
-              lineHeight: '100%',
-              padding: '1rem 2rem',
-              cursor: 'pointer',
-              boxShadow: '0 6px 18px rgba(242,97,156,0.14)',
-            }}
             aria-label="Check out for free"
             onClick={() => {
-              // placeholder: replace with navigation or CTA handler
               window.location.href = '/signup';
             }}
+            className="rounded-[0.625rem] bg-[#F2619C] text-[#3B0026] font-[Outfit] text-[2.4rem] font-extrabold leading-none px-8 py-4 shadow-[0_6px_18px_rgba(242,97,156,0.14)]"
           >
             Check out for free
           </button>

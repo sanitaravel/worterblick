@@ -80,48 +80,22 @@ const FAQItem: React.FC<FAQItemProps> = ({ title, children, defaultOpen = false,
   }, [open]);
 
   return (
-    <div style={{ width: '100%' }} className={className}>
-      <div
-        style={{
-          background: '#FFFFFF',
-          borderRadius: '0.625rem',
-          padding: '1.25rem 2rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          cursor: 'pointer',
-          userSelect: 'none',
-        }}
-      >
+    <div className={`${className ?? ''} w-full`}>
+      <div className="bg-white rounded-[0.625rem] p-5 flex items-center justify-between cursor-pointer select-none">
         <button
           ref={btnRef}
           onClick={toggle}
           aria-expanded={open}
           aria-controls={contentId}
-          style={{
-            all: 'unset',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1.25rem',
-            width: '100%',
-          }}
+          className="w-full flex items-center gap-5 all-unset"
         >
-          <div style={{ flex: 1 }}>
-            <div
-              id={contentId + '-label'}
-              style={{
-                color: '#3B0026',
-                fontFamily: 'Outfit, sans-serif',
-                fontSize: '2.4rem',
-                fontWeight: 500,
-                lineHeight: '100%',
-              }}
-            >
+          <div className="flex-1">
+            <div id={contentId + '-label'} className="text-[#3B0026] text-[2.4rem] font-medium leading-none">
               {title}
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center' }}>
+          <div className="flex items-center">
             <ChevronRight size={36} rotate={open} />
           </div>
         </button>
@@ -133,21 +107,8 @@ const FAQItem: React.FC<FAQItemProps> = ({ title, children, defaultOpen = false,
               ref={popRef}
               role="dialog"
               aria-labelledby={contentId + '-label'}
-              style={{
-                position: 'absolute',
-                top: pos.top,
-                left: pos.left,
-                width: pos.width,
-                zIndex: 9999,
-                background: '#FFFFFF',
-                borderRadius: '0.625rem',
-                boxShadow: '0 10px 30px rgba(0,0,0,0.12)',
-                padding: '1.25rem 1.5rem',
-                color: '#3B0026',
-                fontFamily: 'Outfit, sans-serif',
-                fontSize: '1.6rem',
-                lineHeight: '1.35',
-              }}
+              style={{ position: 'absolute', top: pos.top, left: pos.left, width: pos.width }}
+              className="z-50 bg-white rounded-[0.625rem] shadow-[0_10px_30px_rgba(0,0,0,0.12)] p-4 text-[#3B0026] text-[1.6rem] leading-[1.35]"
             >
               {children}
             </div>,
