@@ -22,7 +22,7 @@ export default function BenefitsTable(_: NavProps) {
                     color: '#FFFFF9',
                     textAlign: 'center',
                     fontFamily: 'Outfit',
-                    fontSize: '7.5rem',
+                    fontSize: 'clamp(2rem, 8vw, 7.5rem)',
                     fontStyle: 'normal',
                     fontWeight: 800,
                     lineHeight: '85%',
@@ -32,8 +32,8 @@ export default function BenefitsTable(_: NavProps) {
                 Future of language lessons
             </h1>
 
-            <div className="mt-10 overflow-auto w-full max-w-300">
-                <table className="w-full table-fixed rounded-lg" style={{ borderCollapse: 'collapse' }}>
+            <div className="mt-10 overflow-x-auto w-full" style={{ maxWidth: 900 }}>
+                <table className="w-full table-fixed rounded-lg" style={{ borderCollapse: 'collapse', minWidth: 600 }}>
                     <thead>
                         <tr>
                             {(() => {
@@ -41,14 +41,14 @@ export default function BenefitsTable(_: NavProps) {
                                 const thCommon: any = { background: '#F2619C', borderTop: 'none', borderBottom: `1px solid ${border}` };
                                 return (
                                     <>
-                                        <th className="py-6 px-8 text-center" style={{ ...thCommon, borderLeft: 'none', borderRight: `1px solid ${border}` }}>
-                                            <span style={{ fontFamily: 'Outfit', fontWeight: 600, fontSize: '1.5rem', color: '#FFFFF9' }}>Key Insights</span>
+                                        <th className="py-4 sm:py-6 px-4 sm:px-8 text-center" style={{ ...thCommon, borderLeft: 'none', borderRight: `1px solid ${border}` }}>
+                                            <span style={{ fontFamily: 'Outfit', fontWeight: 600, fontSize: 'clamp(1rem, 3vw, 1.5rem)', color: '#FFFFF9' }}>Key Insights</span>
                                         </th>
-                                        <th className="py-6 px-8 text-center" style={{ ...thCommon, borderLeft: 'none', borderRight: `1px solid ${border}` }}>
-                                            <span style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: '1.5rem', color: '#FFFFF9' }}>Wörterblick</span>
+                                        <th className="py-4 sm:py-6 px-4 sm:px-8 text-center" style={{ ...thCommon, borderLeft: 'none', borderRight: `1px solid ${border}` }}>
+                                            <span style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 'clamp(1rem, 3vw, 1.5rem)', color: '#FFFFF9' }}>Wörterblick</span>
                                         </th>
-                                        <th className="py-6 px-8 text-center" style={{ ...thCommon, borderLeft: 'none', borderRight: 'none' }}>
-                                            <span style={{ fontFamily: 'Outfit', fontWeight: 600, fontSize: '1.5rem', color: '#FFFFF9' }}>Other Apps</span>
+                                        <th className="py-4 sm:py-6 px-4 sm:px-8 text-center" style={{ ...thCommon, borderLeft: 'none', borderRight: 'none' }}>
+                                            <span style={{ fontFamily: 'Outfit', fontWeight: 600, fontSize: 'clamp(1rem, 3vw, 1.5rem)', color: '#FFFFF9' }}>Other Apps</span>
                                         </th>
                                     </>
                                 );
@@ -62,11 +62,11 @@ export default function BenefitsTable(_: NavProps) {
                             return (
                                 <tr key={label}>
                                     <td
-                                        className="py-6 px-8 text-center align-middle"
+                                        className="py-4 sm:py-6 px-4 sm:px-8 text-center align-middle"
                                         style={{
                                             color: '#FFFFF9',
                                             fontFamily: 'Outfit',
-                                            fontSize: '1.5rem',
+                                            fontSize: 'clamp(1rem, 2.2vw, 1.5rem)',
                                             borderLeft: 'none',
                                             borderRight: `1px solid ${border}`,
                                             borderTop: isFirstRow ? 'none' : `1px solid ${border}`,
@@ -76,28 +76,28 @@ export default function BenefitsTable(_: NavProps) {
                                         {label}
                                     </td>
                                     <td
-                                        className="py-6 px-8 text-center align-middle"
+                                        className="py-4 sm:py-6 px-4 sm:px-8 text-center align-middle"
                                         style={{ borderLeft: 'none', borderRight: `1px solid ${border}`, borderTop: isFirstRow ? 'none' : `1px solid ${border}`, borderBottom: 'none' }}
                                     >
                                         <div className="flex items-center justify-center">
-                                                {worterblick[rowIdx] === 'yes' ? (
-                                                    <Check size={28} color={border} strokeWidth={3} className="block" />
-                                                ) : (
-                                                    <X size={28} color={border} strokeWidth={3} className="block" />
-                                                )}
+                                            {worterblick[rowIdx] === 'yes' ? (
+                                                <Check size={24} color={border} strokeWidth={3} className="block" />
+                                            ) : (
+                                                <X size={24} color={border} strokeWidth={3} className="block" />
+                                            )}
                                         </div>
                                     </td>
                                     <td
-                                        className="py-6 px-8 text-center align-middle"
+                                        className="py-4 sm:py-6 px-4 sm:px-8 text-center align-middle"
                                         style={{ borderLeft: 'none', borderRight: 'none', borderTop: isFirstRow ? 'none' : `1px solid ${border}`, borderBottom: 'none' }}
                                     >
                                         <div className="flex items-center justify-center">
                                             {otherApps[rowIdx] === 'yes' ? (
-                                                <Check size={28} color={border} strokeWidth={3} className="block" />
+                                                <Check size={24} color={border} strokeWidth={3} className="block" />
                                             ) : otherApps[rowIdx] === 'no' ? (
-                                                <X size={28} color={border} strokeWidth={3} className="block" />
+                                                <X size={24} color={border} strokeWidth={3} className="block" />
                                             ) : (
-                                                <HelpCircle size={28} color={border} strokeWidth={3} className="block" />
+                                                <HelpCircle size={24} color={border} strokeWidth={3} className="block" />
                                             )}
                                         </div>
                                     </td>
