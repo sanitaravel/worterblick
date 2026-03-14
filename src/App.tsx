@@ -33,6 +33,30 @@ function App() {
 		return () => window.removeEventListener('keydown', handleKey);
 	}, []);
 
+	// Hash-based navigation (allow footer links to change slides)
+	React.useEffect(() => {
+		const slugMap: Record<string, number> = {
+			worterblick: 0,
+			'what-is-worterblick': 1,
+			faq: 2,
+			benefits: 3,
+			reviews: 4,
+		};
+
+		function applyHash() {
+			if (typeof window === 'undefined') return;
+			const hash = window.location.hash.replace(/^#/, '');
+			if (!hash) return;
+			const idx = slugMap[hash];
+			if (typeof idx === 'number') setCurrentSlide(idx);
+		}
+
+		window.addEventListener('hashchange', applyHash);
+		// apply on mount in case a hash is already present
+		applyHash();
+		return () => window.removeEventListener('hashchange', applyHash);
+	}, []);
+
 	return (
 		<div className="App relative h-screen w-screen overflow-hidden">
 			{

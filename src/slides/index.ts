@@ -2,6 +2,7 @@ import Worterblick from './Worterblick';
 import BenefitsTable from './BenefitsTable';
 import WhatIsWorterblick from './WhatIsWorterblick';
 import FAQ from './FAQ';
+import Reviews from './Reviews';
 
 export type SlideEntry = {
   title: string;
@@ -13,6 +14,7 @@ export const slides: SlideEntry[] = [
   { title: 'What is Wörterblick?', Component: WhatIsWorterblick },
   { title: 'FAQ', Component: FAQ },
   { title: 'Future of language lessons', Component: BenefitsTable },
+  { title: 'Reviews', Component: Reviews },
 ];
 
 export default slides;
