@@ -7,15 +7,25 @@ type Props = {
   text: string;
   rating?: number;
   avatarSrc?: string;
+  onShare?: () => void;
 };
 
-const ReviewItem: React.FC<Props> = ({ name, role, text, rating = 5, avatarSrc }) => {
+const ReviewItem: React.FC<Props> = ({ name, role, text, rating = 5, avatarSrc, onShare }) => {
   const stars = Array.from({ length: 5 }).map((_, i) => (
     <Star key={i} size={16} className={i < rating ? 'text-[#F2619C] fill-current' : 'text-gray-300'} />
   ));
 
   return (
-    <article className="review-card snap-center bg-white/90 sm:backdrop-blur-sm rounded-2xl p-6 sm:shadow-[0_8px_30px_rgba(11,6,22,0.08)] shrink-0 w-[86vw] max-w-105 sm:w-auto flex flex-col overflow-hidden">
+    <article
+      role={onShare ? 'button' : undefined}
+      tabIndex={onShare ? 0 : undefined}
+      onClick={() => onShare && onShare()}
+      onKeyDown={(e) => {
+        if (!onShare) return;
+        if (e.key === 'Enter' || e.key === ' ') onShare();
+      }}
+      className="review-card snap-center bg-white/90 sm:backdrop-blur-sm rounded-2xl p-6 sm:shadow-[0_8px_30px_rgba(11,6,22,0.08)] shrink-0 w-[86vw] max-w-105 sm:w-auto flex flex-col overflow-hidden"
+    >
       <div className="flex gap-4 items-start">
         <div className="shrink-0">
           <div className="w-14 h-14 rounded-full bg-[#F2619C]/10 flex items-center justify-center overflow-hidden">

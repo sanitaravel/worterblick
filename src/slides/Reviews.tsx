@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import ReviewItem from '../components/ReviewItem';
+import { setOGTags } from '../utils/seo';
 
 const Reviews: React.FC = () => {
     const [tileSize, setTileSize] = useState(200);
@@ -63,6 +64,15 @@ const Reviews: React.FC = () => {
     const rowRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
+        setOGTags({
+            title: 'Our students reviews — Wörterblick',
+            description: 'Real student reviews of Wörterblick — short, visual lessons that help you remember vocabulary.',
+            url: `${typeof window !== 'undefined' ? window.location.href : '/' }#reviews`,
+            image: '/vite.svg',
+        });
+    }, []);
+
+    useEffect(() => {
         function syncHeights() {
             const container = rowRef.current;
             if (!container) return;
@@ -115,6 +125,14 @@ const Reviews: React.FC = () => {
                             text={
                                 'Wörterblick helped me actually use words in real sentences!'
                             }
+                            onShare={() =>
+                                setOGTags({
+                                    title: `Review by Lena M. — Wörterblick`,
+                                    description: 'Wörterblick helped me actually use words in real sentences!',
+                                    url: `${window.location.href}#reviews`,
+                                    image: '/vite.svg',
+                                })
+                            }
                         />
 
                         <ReviewItem
@@ -122,6 +140,14 @@ const Reviews: React.FC = () => {
                             role="B1 learner"
                             rating={5}
                             text={'Short lessons that fit my commute — I finally stopped forgetting vocabulary.'}
+                            onShare={() =>
+                                setOGTags({
+                                    title: `Review by Markus R. — Wörterblick`,
+                                    description: 'Short lessons that fit my commute — I finally stopped forgetting vocabulary.',
+                                    url: `${window.location.href}#reviews`,
+                                    image: '/vite.svg',
+                                })
+                            }
                         />
 
                         <ReviewItem
@@ -129,6 +155,14 @@ const Reviews: React.FC = () => {
                             role="A1 learner"
                             rating={4}
                             text={'Clear icons and examples, great for visual learners. Highly recommend.'}
+                            onShare={() =>
+                                setOGTags({
+                                    title: `Review by Sara K. — Wörterblick`,
+                                    description: 'Clear icons and examples, great for visual learners. Highly recommend.',
+                                    url: `${window.location.href}#reviews`,
+                                    image: '/vite.svg',
+                                })
+                            }
                         />
                     </div>
                 </div>
