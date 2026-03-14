@@ -1,5 +1,6 @@
 import React, { useId, useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { ChevronRight } from 'lucide-react';
 
 type FAQItemProps = {
   title: string;
@@ -8,19 +9,7 @@ type FAQItemProps = {
   className?: string;
 };
 
-const ChevronRight: React.FC<{ size?: number; rotate?: boolean }> = ({ size = 36, rotate = false }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    style={{ transform: rotate ? 'rotate(90deg)' : undefined, transition: 'transform 180ms ease' }}
-    aria-hidden
-  >
-    <path d="M9 6l6 6-6 6" stroke="#F2619C" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+// using lucide-react's ChevronRight icon
 
 const FAQItem: React.FC<FAQItemProps> = ({ title, children, defaultOpen = false, className }) => {
   const [open, setOpen] = useState(!!defaultOpen);
@@ -96,7 +85,7 @@ const FAQItem: React.FC<FAQItemProps> = ({ title, children, defaultOpen = false,
           </div>
 
           <div className="flex items-center">
-            <ChevronRight size={36} rotate={open} />
+            <ChevronRight size={36} color="#F2619C" strokeWidth={3} style={{ transform: open ? 'rotate(90deg)' : undefined, transition: 'transform 180ms ease' }} aria-hidden />
           </div>
         </button>
       </div>
